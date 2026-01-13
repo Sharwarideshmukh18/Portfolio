@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharwari Deshmukh | Data Scientist</title>
+
+<style>
+:root{
+  --bg:#020617;
+  --glass:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.15);
+  --primary:#6366f1;
+  --secondary:#22d3ee;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Poppins',system-ui,sans-serif;
+  background:
+    radial-gradient(circle at top right,#1e1b4b,transparent 40%),
+    var(--bg);
+  color:var(--text);
+  scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  backdrop-filter:blur(12px);
+  background:rgba(2,6,23,0.75);
+  border-bottom:1px solid var(--border);
+  z-index:1000;
+}
+
+.nav-content{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 24px;
+}
+
+.nav-content h1{
+  font-size:20px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links a{
+  margin-left:22px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:14px;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:0;
+  height:2px;
+  background:var(--primary);
+  transition:0.3s;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+/* SECTIONS */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:90px 24px 70px;
+}
+
+.section-title{
+  font-size:32px;
+  margin-bottom:35px;
+}
+
+.section-title span{
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.text-muted{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.2fr 0.8fr;
+  gap:60px;
+  align-items:center;
+}
+
+.hero h2{
+  font-size:48px;
+  margin:0 0 10px;
+}
+
+.hero h3{
+  font-weight:400;
+  color:var(--secondary);
+  margin-bottom:20px;
+}
+
+.hero p{
+  max-width:520px;
+}
+
+.hero-btn{
+  margin-top:30px;
+  display:inline-block;
+  padding:12px 28px;
+  border-radius:30px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  color:#020617;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* PROFILE IMAGE */
+.profile-img{
+  position:relative;
+  display:flex;
+  justify-content:center;
+}
+
+.profile-img img{
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid var(--primary);
+  z-index:2;
+}
+
+.profile-img::before{
+  content:'';
+  position:absolute;
+  width:340px;
+  height:340px;
+  border-radius:50%;
+  background:linear-gradient(120deg,var(--primary),var(--secondary));
+  filter:blur(50px);
+  opacity:0.55;
+  z-index:1;
+}
+
+/* GLASS CARD */
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--border);
+  border-radius:20px;
+}
+
+/* SKILLS */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+
+.skill{
+  padding:18px;
+}
+
+.skill span{
+  font-size:14px;
+}
+
+.bar{
+  margin-top:8px;
+  height:6px;
+  background:#020617;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.bar div{
+  height:100%;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+}
+
+/* PROJECTS */
+.timeline{
+  position:relative;
+  padding-left:30px;
+}
+
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:8px;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:linear-gradient(var(--primary),var(--secondary));
+}
+
+.project{
+  margin-bottom:35px;
+  padding:22px;
+  position:relative;
+}
+
+.project::before{
+  content:'';
+  position:absolute;
+  left:-30px;
+  top:25px;
+  width:16px;
+  height:16px;
+  background:var(--secondary);
+  border-radius:50%;
+}
+
+.project h3{
+  margin-top:0;
+  color:var(--secondary);
+}
+
+/* EDUCATION */
+.edu{
+  padding:25px;
+}
+
+/* CONTACT */
+#contact{
+  background:rgba(255,255,255,0.03);
+  border-radius:20px;
+  border:1px solid var(--border);
+}
+
+.contact p{
+  margin:10px 0;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-grid{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+  .timeline{
+    padding-left:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="navbar">
+  <div class="nav-content">
+    <h1>Sharwari Deshmukh</h1>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="home" class="container hero">
+  <div class="hero-grid">
+    <div>
+      <h2>Data Analytics</h2>
+      <h3>Turning Data into Decisions and meaningful insights</h3>
+      <p class="text-muted">
+        Final-year B.Tech student specializing in Artificial Intelligence & Data Science,
+        passionate about analytics, visualization, and predictive modeling.
+      </p>
+      <a href="#projects" class="hero-btn">View My Work</a>
+    </div>
+    <div class="profile-img">
+      <img src="Profile.jpeg" alt="Sharwari Deshmukh">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container glass">
+  <h2 class="section-title"><span>Profile Summary</span></h2>
+  <p class="text-muted">
+    I have strong inclination towards data analytics, particularly in transforming structured data into meaningful Insights
+    that support decision making.
+    <br>
+    Through my academic project and coursework, I have gained hands-on experience with Python, Excel, PostgreSQL and PowerBI 
+    where I worked on data cleaning, exploratory analysis and interactive dashboard creation. These experiences have helped me 
+    develop a diciplined analytical mindset, attention to details and the ability to communicate insights clearly.
+    <br>
+    I'am now eager to begin my professional journey in data-focused role where I apply my analytical foundation, sharpen my 
+    skills through real world exposure and add value to data driven organization. 
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="container">
+  <h2 class="section-title"><span>Skills</span></h2>
+  <div class="skills-grid">
+    <div class="glass skill"><span>Python</span><div class="bar"><div style="width:90%"></div></div></div>
+    <div class="glass skill"><span>PostgreSQL</span><div class="bar"><div style="width:85%"></div></div></div>
+    <div class="glass skill"><span>PowerBI</span><div class="bar"><div style="width:88%"></div></div></div>
+    <div class="glass skill"><span>Python for Data Analytics</span><div class="bar"><div style="width:75%"></div></div></div>
+    <div class="glass skill"><span>Data Analysis</span><div class="bar"><div style="width:90%"></div></div></div>
+    <div class="glass skill"><span>Statistics</span><div class="bar"><div style="width:80%"></div></div></div>
+    <div class="glass skill"><span>Data Visualization</span><div class="bar"><div style="width:80%"></div></div></div>
+    <div class="glass skill"><span>Data Cleaning</span><div class="bar"><div style="width:80%"></div></div></div>
+    <div class="glass skill"><span>Data Processing</span><div class="bar"><div style="width:80%"></div></div></div>
+    <div class="glass skill"><span>Excel</span><div class="bar"><div style="width:80%"></div></div></div>
+    <div class="glass skill"><span>Exploratory Data Analysis</span><div class="bar"><div style="width:80%"></div></div></div>
+    <div class="glass skill"><span>Machine Learning</span><div class="bar"><div style="width:80%"></div></div></div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="container">
+  <h2 class="section-title"><span>Projects</span></h2>
+  <div class="timeline">
+
+    <!--1. FOOD SALES AND MENU OPTIMIZATION-->
+    <div class="glass project">
+      <h3>Food Sales & Predictive Menu Optimization</h3>
+      <p class="text-muted">
+        In this project, I worked on end-to-end analysis of food sales transactional data with objective of understanding 
+        customer purchase behavior and improving menu efficiency.<br>
+        I began by cleaning and preprocessing data to handle missing balues, inconsistencies and formatting issues. After that, 
+        I performed EDA to identify day wise sales trends, price range patterns & performance of individual food items and also 
+        combo meals. using statistical analysis and historical sales trends, I identified high demand & low performing items &
+        applied basic predictive techniques to forecast future demand. The insights from this analysis helped in optimizing
+        menu by focusing on profitable items, improving Inventory planning & supporting data-driven business decisions that
+        enhanced overall sales forecasting accuracy & profitability visibility.
+      </p>
+    </div>
+
+    <!--2. PET SALES AND SERVICES ANALYSIS DASHBOARD-->
+    <div class="glass project">
+      <h3>Pet Sales & Services Analytics Dashboard</h3>
+      <p class="text-muted">
+      This project involved building an interactive power BI dashboard to monitor pet sales, service, utilization and 
+      availability in real time. I prepared and Structured dato by cleaning it, defining relationship between tables. 
+      The dashboard included key performance Indicators such as service utilization rate, service availability with 
+      dynamic visuals, filters and slicers to enable multidimensional analysis.
+      </p>
+    </div>
+
+    <!--3. MOVIE INDUSTRY INSIGHTS-->
+    <div class="glass project">
+      <h3>Movie Industry Insights (PostgreSQL)</h3>
+      <p class="text-muted">
+        In this project, I analyzed movie industry data using postgreSQL to understand the relationship between budget,
+        revenue, genre & award recognition. I wrote SQL queries using joins, Subqueries, grouping & filtering techniques
+        to extract meaningful insights. Movies was classified based on revenue thresholds to compare commerc Success 
+        with critical recognition. Through trend. & correlation analysis, I observed that higher budgets do not always
+        guarantee higher revenue $ that award winning movies are not necessant box-office hits.
+        The insights from this project supported data driven decision making for production & investment Strategies & 
+        strengthened my ability to use SQL for analytical problem-solving.
+      </p>
+    </div>
+
+    <!--4. STUDENT PERFORMANCE ANALYSIS-->
+    <div class="glass project">
+      <h3>Student Performance Analysis</h3>
+      <p class="text-muted">
+        Student Performance Analysis is a data-driven project aimed at understanding the academic performance of students
+        by analyzing multiple influencing factors such as study habits, attendance, and ISE1 & ISE2 scores.
+        The goal of this project is to extract meaningful insights that help identify patterns affecting student outcomes.
+        The project involves data preprocessing techniques including handling missing values, data cleaning, and feature 
+        transformation to ensure data quality. Exploratory Data Analysis (EDA) is performed to study score distributions, 
+        and trends using statistical measures and visualizations.
+        Predictive models are applied to evaluate and estimate student performance based on ISE1 data, enabling early 
+        identification of students who may require academic intervention. The results highlight key performance indicators 
+        and provide actionable insights for improving educational strategies.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="container glass edu">
+  <h2 class="section-title"><span>Education</span></h2>
+  <p>
+    <strong>B.Tech - Artificial Intelligence & Data Science</strong><br>
+    <span class="text-muted">
+      Maharastra Institute of Technology, Chh. Sambhajinagar | 2022 - 2026<br>
+      CGPA: 8.56 (up to 6th Semester)
+    </span>
+  </p>
+  <br>
+  <p>
+    <strong>Higher Secondary (class 12th)</strong><br>
+    <span class="text-muted">
+      Nutan Mahavidyalaya, Selu | 2022<br>
+      Percentage: 55.00%
+    </span>
+  </p>
+  <br>
+  <p>
+    <strong>Secondary (class 10th)</strong><br>
+    <span class="text-muted">
+      Nutan Vidyalaya, Selu | 2020<br>
+      Percentage: 93.80%
+    </span>
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="container contact">
+  <h2 class="section-title"><span>Contact</span></h2>
+  <p class="text-muted">📍 Chh. Sambhajinagar, Maharashtra</p>
+  <p class="text-muted">sharwarideshmukh2004@gmail.com</p>
+  <p class="text-muted"> 7249549614</p>
+  <p class="text-muted"> linkedin.com/in/sharwari-deshmukh-83b82b2b6</p>
+</section>
+
+<footer>
+© 2026 Sharwari Deshmukh • Data Science Portfolio
+</footer>
+
+</body>
+</html>
